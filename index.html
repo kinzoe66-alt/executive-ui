@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Three States</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <div class="header-row">
+        <div>
+          <h1 class="title">Three States</h1>
+          <p class="subtitle">Click a state to lock and run visible evaluation passes.</p>
+        </div>
+        <div class="header-badges" aria-label="App status">
+          <span id="statusPill" class="pill pill--unlocked">UNLOCKED</span>
+          <span id="selectedPill" class="pill pill--neutral">Selected: —</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-main" id="app">
+    <div class="two-col">
+      <!-- LEFT: Tri-state interaction -->
+      <section class="card" aria-labelledby="leftTitle">
+        <div class="card-header">
+          <h2 id="leftTitle" class="card-title">Input</h2>
+          <p class="card-subtitle">Your click is the input surface.</p>
+        </div>
+
+        <div id="stage" class="stage" role="list" aria-label="States">
+          <section class="state" data-path="A" role="listitem" tabindex="0" aria-label="State A">
+            <header class="label">A</header>
+            <div class="hint">Select A</div>
+          </section>
+          <section class="state" data-path="B" role="listitem" tabindex="0" aria-label="State B">
+            <header class="label">B</header>
+            <div class="hint">Select B</div>
+          </section>
+          <section class="state" data-path="C" role="listitem" tabindex="0" aria-label="State C">
+            <header class="label">C</header>
+            <div class="hint">Select C</div>
+          </section>
+        </div>
+
+        <div class="note" id="lockNote" role="status" aria-live="polite">
+          Tip: Click the selected state again to unlock.
+        </div>
+      </section>
+
+      <!-- RIGHT: Evaluation output -->
+      <section class="card" aria-labelledby="rightTitle">
+        <div class="card-header">
+          <h2 id="rightTitle" class="card-title">Evaluation Output</h2>
+          <p class="card-subtitle">Pass 1 → Pass 2 → Pass 3 (fully visible; no console-only output).</p>
+        </div>
+
+        <div id="output" class="output" aria-live="polite">
+          <!-- wiring.js renders here -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-row">
+      <div class="footer-left">
+        <span class="footer-label">Status</span>
+        <span id="footerStatus" class="footer-value">UNLOCKED</span>
+        <span class="divider" aria-hidden="true"></span>
+        <span class="footer-label">Debug</span>
+        <span id="debugLine" class="footer-value mono">Ready</span>
+      </div>
+
+      <div class="footer-right">
+        <span class="footer-label">Policy</span>
+        <span class="footer-value">No silent state mutation · Visible passes · Unified locking</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="wiring.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
